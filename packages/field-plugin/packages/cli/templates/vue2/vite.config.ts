@@ -17,11 +17,6 @@ export default defineConfig({
       },
     },
   },
-  // @ts-expect-error this is coming from vitest
-  test: {
-    globals: true,
-    environment: 'jsdom',
-  },
   server: {
     port: 8080,
     host: true,

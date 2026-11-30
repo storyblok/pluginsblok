@@ -3,6 +3,9 @@
   "private": true,
   "version": "0.0.0",
   "type": "module",
+  "scripts": {
+    "test:types": "tsc --noEmit"
+  },
   "dependencies": {
     "@storyblok/field-plugin": "workspace:*",
     "react": "catalog:",
