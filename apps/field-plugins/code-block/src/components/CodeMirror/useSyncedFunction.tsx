@@ -7,7 +7,7 @@ import { useCallback, useEffect, useRef } from 'react'
  *  that were passed on the initial render.
  * @param callback
  */
-// eslint-disable-next-line @typescript-eslint/ban-types
+// eslint-disable-next-line @typescript-eslint/no-unsafe-function-type
 export const useSyncedFunction = <C extends undefined | Function>(
   callback: C,
 ): NonNullable<C> => {

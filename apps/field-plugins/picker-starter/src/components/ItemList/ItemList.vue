@@ -58,7 +58,11 @@ const isSelected = (item: BasketItem) => {
   return props.selectedItems.some((selectedItem) => selectedItem.id === item.id)
 }
 const onClick = (item: BasketItem) => {
-  isSelected(item) ? props.onRemove(item) : props.onAdd(item)
+  if (isSelected(item)) {
+    props.onRemove(item)
+  } else {
+    props.onAdd(item)
+  }
 }
 </script>
 

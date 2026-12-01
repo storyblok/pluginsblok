@@ -89,7 +89,9 @@ export default {
       try {
         return this.makeService(this.unvalidatedOptions)
       } catch (error) {
-        throw new Error(`The plugin cannot be loaded. ${error.stack}`)
+        throw new Error(`The plugin cannot be loaded. ${error.stack}`, {
+          cause: error,
+        })
       }
     },
     pickerService() {

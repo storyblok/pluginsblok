@@ -25,19 +25,20 @@
     "zod": "^4.6.7"
   },
   "devDependencies": {
+    "@eslint/js": "^9.39.5",
+    "@storyblok/field-plugin-cli": "^0.0.1-beta.1",
     "@types/react": "^18.0.28",
     "@types/react-dom": "^18.0.11",
-    "@typescript-eslint/eslint-plugin": "5.55.0",
-    "@typescript-eslint/parser": "5.55.0",
     "@vitejs/plugin-react": "^4.7.0",
-    "@storyblok/field-plugin-cli": "^0.0.1-beta.1",
-    "eslint": "7.32.0",
-    "eslint-plugin-react": "7.30.0",
+    "eslint": "^9.39.5",
+    "eslint-plugin-react": "^7.37.5",
+    "globals": "^17.13.0",
+    "prettier": "^2.8.8",
     "typescript": "^5.0.4",
+    "typescript-eslint": "^8.74.0",
     "vite": "^6.4.6",
     "vite-plugin-css-injected-by-js": "3.1.0",
-    "vitest": "^3.2.7",
-    "prettier": "^2.8.8"
+    "vitest": "^3.2.7"
   },
   "resolutions": {
     "vite": "^6.4.6"
