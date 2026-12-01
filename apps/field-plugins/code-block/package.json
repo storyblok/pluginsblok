@@ -14,6 +14,9 @@
     "deploy": "field-plugin deploy"
   },
   "dependencies": {
+    "@codemirror/state": "^6.5.2",
+    "@codemirror/view": "^6.38.2",
+    "@emotion/serialize": "^1.3.3",
     "@emotion/react": "^11.11.0",
     "@storyblok/field-plugin": "0.0.1-beta.1",
     "codemirror": "^6.0.1",

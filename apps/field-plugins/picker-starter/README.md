@@ -175,25 +175,27 @@ To start using this starter locally in your project, just run:
 
 ```sh
 # copy this starter into your cwd
-npx giget@latest gh:storyblok/field-type-examples/picker-starter YOUR-PROJECT-NAME
+npx giget@latest gh:storyblok/pluginsblok/apps/field-plugins/picker-starter YOUR-PROJECT-NAME
 
 # open it
 cd YOUR-PROJECT-NAME
 
 # install all required dependencies
-yarn install
+pnpm install
 
 # then, serve the field plugin
-yarn dev
+pnpm dev
 
 # more commands for linting, testing and building
-yarn prettier
-yarn lint
-yarn test
-yarn test:types
-yarn build
-yarn preview
+pnpm prettier
+pnpm lint
+pnpm test
+pnpm test:types
+pnpm build
+pnpm preview
 ```
+
+> We use pnpm, but npm and Yarn work too. In a copy of this plugin outside the repository, run `pnpm approve-builds` after `pnpm install`.
 
 Now open the Sandbox URL printed in your terminal:
 ![open sandbox url](./docs/open-sandbox-url.png)
@@ -207,5 +209,5 @@ You should see this:
 Deploy your field plugin with the [CLI](https://www.npmjs.com/package/@storyblok/field-plugin-cli). Issue a [personal access token](https://app.storyblok.com/#/me/account?tab=token), rename `.env.local.example` to `.env.example`, open the file, set the value `STORYBLOK_PERSONAL_ACCESS_TOKEN`, and from the **plugin's root folder**, run the following command:
 
 ```shell
-yarn deploy # (Official plugins) --skipPrompts --name sb-picker-starter --scope partner-portal
+pnpm run deploy # (Official plugins) --skipPrompts --name sb-picker-starter --scope partner-portal
 ```

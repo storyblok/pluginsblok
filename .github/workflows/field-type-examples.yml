@@ -5,18 +5,17 @@ on:
     branches: [main]
     paths:
       - "apps/field-plugins/**"
+      - "pnpm-lock.yaml"
   pull_request:
     branches: [main]
     paths:
       - "apps/field-plugins/**"
+      - "pnpm-lock.yaml"
       - ".github/workflows/field-type-examples.yml"
 
 jobs:
   build:
     runs-on: ubuntu-latest
-    # The root packageManager is pnpm; let Yarn run in the field plugins until they move into the workspace.
-    env:
-      SKIP_YARN_COREPACK_CHECK: 1
     strategy:
       matrix:
         plugin:
@@ -27,44 +26,24 @@ jobs:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           persist-credentials: false
-
-      - name: Use Node.js version from .nvmrc
-        uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
-        with:
-          node-version-file: ${{ matrix.plugin }}.nvmrc
-          cache: "yarn"
-          cache-dependency-path: ${{ matrix.plugin }}yarn.lock
-
-      - name: Install Dependencies
-        run: yarn install --frozen-lockfile
-        working-directory: ${{ matrix.plugin }}
+      - uses: ./.github/actions/setup-node
 
       - name: Run Prettier if script exists
-        run: |
-          if jq -e '.scripts.prettier' package.json > /dev/null; then
-            yarn prettier
-          else
-            echo "No prettier script found, skipping."
-          fi
+        run: pnpm run --if-present prettier
         working-directory: ${{ matrix.plugin }}
 
       - name: Lint
-        run: yarn lint
+        run: pnpm run lint
         working-directory: ${{ matrix.plugin }}
 
       - name: Run test:types if script exists
-        run: |
-          if jq -e '.scripts["test:types"]' package.json > /dev/null; then
-            yarn test:types
-          else
-            echo "No test:types script found, skipping."
-          fi
+        run: pnpm run --if-present test:types
         working-directory: ${{ matrix.plugin }}
 
       - name: Test
-        run: yarn test
+        run: pnpm run test
         working-directory: ${{ matrix.plugin }}
 
       - name: Build
-        run: yarn build
+        run: pnpm run build
         working-directory: ${{ matrix.plugin }}

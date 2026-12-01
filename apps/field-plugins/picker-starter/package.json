@@ -12,7 +12,7 @@
     "lint": "eslint .",
     "test": "vitest",
     "test:types": "vue-tsc --noEmit",
-    "deploy": "yarn build && npx @storyblok/field-plugin-cli@latest deploy"
+    "deploy": "npm run build && npx @storyblok/field-plugin-cli@latest deploy"
   },
   "dependencies": {
     "@storyblok/design-system": "3.19.3",
@@ -22,6 +22,7 @@
     "vue-draggable-next": "^2.2.1"
   },
   "devDependencies": {
+    "@testing-library/dom": "^9.3.4",
     "@testing-library/jest-dom": "^6.1.4",
     "@types/debounce": "^1.2.4",
     "@typescript-eslint/eslint-plugin": "^6.12.0",
@@ -29,7 +30,7 @@
     "@vitejs/plugin-vue": "^5.2.4",
     "eslint": "^8.54.0",
     "eslint-plugin-vue": "^9.18.1",
-    "jsdom": "^20.0.0",
+    "jsdom": "^31.0.1",
     "prettier": "^3.1.0",
     "sass": "^1.69.5",
     "ts-node": "^10.9.1",

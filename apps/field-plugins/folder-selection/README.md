@@ -33,13 +33,15 @@ STORYBLOK_PERSONAL_ACCESS_TOKEN=[your management api token here]
 
 ```bash
 # install dependencies
-yarn install
+pnpm install
 
 # deploy the plugin using our @storyblok/field-plugin-cli
-yarn deploy
+pnpm run deploy
 ```
 
-4. `yarn deploy` will ask you for the plugin's name and also the place this plugin should be added (My Plugins or Partner Portal). Please provide them in order to continue.
+> We use pnpm, but npm and Yarn work too. In a copy of this plugin outside the repository, run `pnpm approve-builds` after `pnpm install`.
+
+4. `pnpm run deploy` will ask you for the plugin's name and also the place this plugin should be added (My Plugins or Partner Portal). Please provide them in order to continue.
 
 5. Once the deployement is done successfully, you can continue its usage following the "Set up" section right below.
 
