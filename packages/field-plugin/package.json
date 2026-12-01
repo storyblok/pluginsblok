@@ -32,7 +32,6 @@
     "typescript": "catalog:",
     "typescript-eslint": "8.29.0",
     "vite": "catalog:",
-    "vite-plugin-dts": "1.7.3",
     "vue-eslint-parser": "9.4.3",
     "zx": "7.2.3"
   }
