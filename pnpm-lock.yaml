@@ -428,8 +428,8 @@ importers:
         specifier: ^5.14.7
         version: 5.17.1(@emotion/react@11.14.0(@types/react@18.3.24)(react@18.3.1)(supports-color@8.1.1))(@emotion/styled@11.14.0(@emotion/react@11.14.0(@types/react@18.3.24)(react@18.3.1)(supports-color@8.1.1))(@types/react@18.3.24)(react@18.3.1)(supports-color@8.1.1))(@types/react@18.3.24)(react-dom@18.3.1(react@18.3.1))(react@18.3.1)
       '@storyblok/field-plugin':
-        specifier: 1.0.1
-        version: 1.0.1
+        specifier: ^1.7.2
+        version: 1.7.2(typescript@5.1.6)
       '@storyblok/mui':
         specifier: 0.2.0
         version: 0.2.0(@emotion/react@11.14.0(@types/react@18.3.24)(react@18.3.1)(supports-color@8.1.1))(@emotion/styled@11.14.0(@emotion/react@11.14.0(@types/react@18.3.24)(react@18.3.1)(supports-color@8.1.1))(@types/react@18.3.24)(react@18.3.1)(supports-color@8.1.1))(@mui/material@5.17.1(@emotion/react@11.14.0(@types/react@18.3.24)(react@18.3.1)(supports-color@8.1.1))(@emotion/styled@11.14.0(@emotion/react@11.14.0(@types/react@18.3.24)(react@18.3.1)(supports-color@8.1.1))(@types/react@18.3.24)(react@18.3.1)(supports-color@8.1.1))(@types/react@18.3.24)(react-dom@18.3.1(react@18.3.1))(react@18.3.1))(@types/react@18.3.24)(react-dom@18.3.1(react@18.3.1))(react@18.3.1)
@@ -477,8 +477,8 @@ importers:
   apps/field-plugins/hosted-plugin:
     dependencies:
       '@storyblok/field-plugin':
-        specifier: 0.0.1-beta.4
-        version: 0.0.1-beta.4
+        specifier: ^1.7.2
+        version: 1.7.2(typescript@5.1.6)
       react:
         specifier: ^18.2.0
         version: 18.3.1
@@ -697,8 +697,8 @@ importers:
   apps/field-plugins/star-rating:
     dependencies:
       '@storyblok/field-plugin':
-        specifier: 0.0.1-beta.2
-        version: 0.0.1-beta.2
+        specifier: ^1.7.2
+        version: 1.7.2(typescript@4.9.5)
       vue:
         specifier: ^3.5.44
         version: 3.5.44(typescript@4.9.5)
@@ -752,8 +752,8 @@ importers:
         specifier: ^0.0.0-beta.3
         version: 0.0.0-beta.9
       '@storyblok/field-plugin':
-        specifier: 0.0.1-beta.2
-        version: 0.0.1-beta.2
+        specifier: ^1.7.2
+        version: 1.7.2(typescript@4.9.5)
       '@storyblok/mui':
         specifier: ^0.2.0
         version: 0.2.0(@emotion/react@11.14.0(@types/react@18.3.24)(react@18.3.1)(supports-color@8.1.1))(@emotion/styled@11.14.0(@emotion/react@11.14.0(@types/react@18.3.24)(react@18.3.1)(supports-color@8.1.1))(@types/react@18.3.24)(react@18.3.1)(supports-color@8.1.1))(@mui/material@5.17.1(@emotion/react@11.14.0(@types/react@18.3.24)(react@18.3.1)(supports-color@8.1.1))(@emotion/styled@11.14.0(@emotion/react@11.14.0(@types/react@18.3.24)(react@18.3.1)(supports-color@8.1.1))(@types/react@18.3.24)(react@18.3.1)(supports-color@8.1.1))(@types/react@18.3.24)(react-dom@18.3.1(react@18.3.1))(react@18.3.1))(@types/react@18.3.24)(react-dom@18.3.1(react@18.3.1))(react@18.3.1)
@@ -4338,15 +4338,6 @@ packages:
 
   '@storyblok/field-plugin@0.0.1-beta.1':
     resolution: {integrity: sha512-qshO/n9WIvsNitpAxkYlA9U/tRity4ZWn2reDzHhNK+N9ieNNpGxbVpiN8DfO2+/kVOC46b+X4ehF3ONfGJufg==}
-
-  '@storyblok/field-plugin@0.0.1-beta.2':
-    resolution: {integrity: sha512-MwxLJnE9nNvTiw5xWKdh53buAKWIrHbUW+fwyz18C3jY2fZR7WL6m0p3Wgxx2ASKb7gfQXuHt3JjZXwWjXNOYQ==}
-
-  '@storyblok/field-plugin@0.0.1-beta.4':
-    resolution: {integrity: sha512-y7su6NgN0dIThAPwvlFdj6JVCF2NIb8kFXObYcK9whTMOmkKQTNi2rwsTCCqs9fmUWdAh23FH4YHOgIbnVja8A==}
-
-  '@storyblok/field-plugin@1.0.1':
-    resolution: {integrity: sha512-hyvsX8/8hWJLnaQ/us+VaUgFTmZ4n43b6Grxah7rjoxWJYp1V9rCQ5vpOUh1hIi0fXQ3D9jNqLCEwzd7N04E+A==}
 
   '@storyblok/field-plugin@1.7.2':
     resolution: {integrity: sha512-RQ3TDPH7LYRb7RbbMD2rQL/UVwH27ExC+h48OP2cdvZ+sAIVe3GFPASFfc6UbFaz6KPOZDDBHicRAU0LxoRtJQ==}
@@ -13312,11 +13303,11 @@ snapshots:
 
   '@storyblok/field-plugin@0.0.1-beta.1': {}
 
-  '@storyblok/field-plugin@0.0.1-beta.2': {}
-
-  '@storyblok/field-plugin@0.0.1-beta.4': {}
-
-  '@storyblok/field-plugin@1.0.1': {}
+  '@storyblok/field-plugin@1.7.2(typescript@4.9.5)':
+    dependencies:
+      valibot: 1.4.2(typescript@4.9.5)
+    transitivePeerDependencies:
+      - typescript
 
   '@storyblok/field-plugin@1.7.2(typescript@5.1.6)':
     dependencies:
@@ -20795,6 +20786,10 @@ snapshots:
       '@jridgewell/trace-mapping': 0.3.30
       '@types/istanbul-lib-coverage': 2.0.6
       convert-source-map: 2.0.0
+
+  valibot@1.4.2(typescript@4.9.5):
+    optionalDependencies:
+      typescript: 4.9.5
 
   valibot@1.4.2(typescript@5.1.6):
     optionalDependencies:
