@@ -5,6 +5,7 @@ on:
     branches: [main]
     paths:
       - "apps/field-plugins/**"
+      - "tools/field-plugins-readme/**"
       - ".github/workflows/field-plugins-readme.yml"
 
 jobs:
@@ -17,9 +18,7 @@ jobs:
       - uses: ./.github/actions/setup-node
 
       - name: Generate README
-        run: pnpm run docs
-        working-directory: apps/field-plugins
+        run: pnpm run docs:field-plugins
 
       - name: Check README is up to date
-        run: git diff --exit-code README.md
-        working-directory: apps/field-plugins
+        run: git diff --exit-code apps/field-plugins/README.md

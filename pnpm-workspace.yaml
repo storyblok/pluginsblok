@@ -5,7 +5,6 @@ packages:
   - packages/field-plugin/packages/cli/templates/*
   - packages/field-plugin/packages/lib-helpers/*
   # field plugin examples
-  - apps/field-plugins
   - apps/field-plugins/*
   # plugin monorepo internal tools
   - tools/*
