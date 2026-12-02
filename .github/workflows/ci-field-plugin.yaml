@@ -8,10 +8,18 @@ on:
     branches: [main]
     paths:
       - "packages/field-plugin/**"
+      - "pnpm-lock.yaml"
+      - "pnpm-workspace.yaml"
+      - ".github/actions/**"
+      - ".github/workflows/ci-field-plugin.yaml"
   pull_request:
     branches: [main]
     paths:
       - "packages/field-plugin/**"
+      - "pnpm-lock.yaml"
+      - "pnpm-workspace.yaml"
+      - ".github/actions/**"
+      - ".github/workflows/ci-field-plugin.yaml"
 
 env:
   NX_REJECT_UNKNOWN_LOCAL_CACHE: 0
