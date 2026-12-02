@@ -16,18 +16,18 @@ Welcome to the Contributor Guide for the Field Plugin SDK. Here you'll find ever
 
 ## Reporting an issue
 
-If you've discovered a bug or have a feature request, please create [an issue](https://github.com/storyblok/field-plugin/issues/new/choose). Before submitting, please check if there's already an open issue related to it on [the issues page](https://github.com/storyblok/field-plugin/issues).
+If you've discovered a bug or have a feature request, please create [an issue](https://github.com/storyblok/pluginsblok/issues/new/choose). Before submitting, please check if there's already an open issue related to it on [the issues page](https://github.com/storyblok/pluginsblok/issues).
 
 ## Monorepo
 
-This repository is a monorepo that includes multiple packages. We use pnpm workspaces to manage its structure.
+The Field Plugin SDK lives in `packages/field-plugin` of the pluginsblok monorepo, which uses pnpm workspaces and Nx. The paths below are relative to that folder.
 
 - Library (`packages/field-plugin`): This is the core library. It exports the `createFieldPlugin()` function, which sends and receives events between Storyblok's Visual Editor and your Field Plugin.
 - Demo (`packages/demo`): This is a demo Field Plugin that covers the basic functionalities of the Field Plugin SDK.
 - Sandbox (`packages/sandbox`): In production, a Field Plugin is hosted within Storyblok's Visual Editor, and they exchange events. Similarly, our demo Field Plugin needs an environment like the Visual Editor. That's what the Sandbox is - a simulated container environment to test your Field Plugin.
-- CLI (`packages/cli`): This is a CLI package that helps you create and deploy Field Plugins. It can be accessed with `npx @storyblok/field-plugin@beta`.
+- CLI (`packages/cli`): This is a CLI package that helps you create and deploy Field Plugins. It can be accessed with `npx @storyblok/field-plugin-cli@latest`.
 - Templates (`packages/cli/templates/*`): We maintain templates to create Field Plugin in React, Vue 3, Vue 2, and plain JavaScript.
-- Helpers (`packages/helper-*`): While `createFieldPlugin` from `@storyblok/field-plugin` is framework-agnostic, we provide framework-specific helpers such as the `useFieldPlugin` hook. These helpers are not released independently to NPM, but are included within the library and accessible as a submodule, for example, `import { useFieldPlugin } from '@storyblok/field-plugin/react'`.
+- Helpers (`packages/lib-helpers/*`): While `createFieldPlugin` from `@storyblok/field-plugin` is framework-agnostic, we provide framework-specific helpers such as the `useFieldPlugin` hook. These helpers are not released independently to NPM, but are included within the library and accessible as a submodule, for example, `import { useFieldPlugin } from '@storyblok/field-plugin/react'`.
 
 ## Commit conventions
 
@@ -35,16 +35,7 @@ This repository follows [Conventional Commits](https://www.conventionalcommits.o
 
 When a pull request is created, GitHub Actions check its title. Commits inside pull requests don't need to strictly adhere to the conventions. Once the pull request is approved, it will be squashed and merged into a single commit on the `main` branch.
 
-Scopes we're using:
-
-- common
-- lib
-- sandbox
-- cli
-- template
-- demo
-
-[See the setup →](https://github.com/storyblok/field-plugin/blob/main/.github/workflows/pr-title.yml)
+[See the setup →](https://github.com/storyblok/pluginsblok/blob/main/.github/workflows/commitlint.yaml)
 
 ## Creating Pull Request
 
@@ -56,7 +47,7 @@ We strive to keep pull requests as small as possible to facilitate more effectiv
 ## Requirements
 
 - Node.js 26.13.1 (it doesn't bundle Corepack, so install pnpm directly or with `npm i -g corepack`)
-- pnpm 10.15.0
+- pnpm 12 (see `packageManager` in the root `package.json`)
 
 > **Note**
 > We are using these versions to develop our Field Plugin SDK. Consumers don't need to meet these requirements. Our boilerplates use [vite](https://vitejs.dev/), which handles browser compatibility automatically.
@@ -132,11 +123,10 @@ Things to keep in mind when creating a new template include:
 
 - Naming `gitignore` files without the dot (`gitignore`) as otherwise the file will be ignored by `npm publish`.
 - Omitting `.env.local.example` as it will be copied from the `monorepo` template.
-- Adding `dev:<template-name>` script inside the root `package.json` (e.g. `dev:react`, `dev:vue3`, etc)
 
 ### Helpers
 
-This section will be filled once the helpers are shipped. Work is in progress.
+The helpers live in `packages/lib-helpers` and ship inside `@storyblok/field-plugin` as subpaths (`/react`, `/vue3`, `/vite`, `/test`).
 
 ## Release
 
@@ -144,19 +134,3 @@ This section will be filled once the helpers are shipped. Work is in progress.
 > Only internal contributors can release the SDK.
 
 `@storyblok/field-plugin` and `@storyblok/field-plugin-cli` are released from the `pluginsblok` monorepo through the shared Nx release pipeline. See the monorepo [RELEASING.md](../../RELEASING.md) for the current process.
-
-## Add someone as a contributor
-
-This repository utilizes [all-contributors](https://allcontributors.org/) to acknowledge all contributors, regardless of the type of their contributions. In any Issue or Pull Request, you can leave comments in the following format:
-
-```
-@all-contributors please add @<username> for <contributions>
-```
-
-For instance:
-
-```
-@all-contributors please add @eunjae-lee for code.
-```
-
-The contribution types include `bug`, `code`, `example`, `ideas`, `test`, and more. You can find the complete list [in their documentation](https://allcontributors.org/docs/en/emoji-key).
