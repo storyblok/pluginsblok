@@ -13,6 +13,9 @@ on:
       - "pnpm-lock.yaml"
       - ".github/workflows/field-type-examples.yml"
 
+permissions:
+  contents: read
+
 jobs:
   build:
     runs-on: ubuntu-latest
