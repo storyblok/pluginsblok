@@ -15,21 +15,23 @@ For those who prefer to work with JavaScript instead of TypeScript, they can ren
 To start the project locally, run:
 
 ```bash
-yarn install
-yarn dev
+pnpm install
+pnpm dev
 ```
+
+> We use pnpm, but npm and Yarn work too. In a copy of this plugin outside the repository, run `pnpm approve-builds` after `pnpm install`.
 
 ## Test and format the code
 
 ```bash
 # Lint
-yarn lint
+pnpm lint
 # Format
-yarn prettier
+pnpm prettier
 # Check types
-yarn test:types
+pnpm test:types
 # Run tests
-yarn test
+pnpm test
 ```
 
 ## What's next?
@@ -38,9 +40,9 @@ If you want to deploy your field plugin to Storyblok, you can do so by using our
 
 ```bash
 # First needs to be build
-yarn build
+pnpm build
 # Then using the `.env` you can deploy (only for Storyblok developers)
-yarn deploy # --skipPrompts --name storyblok-code-block --scope partner-portal
+pnpm run deploy # --skipPrompts --name storyblok-code-block --scope partner-portal
 ```
 
 # App Description

@@ -7,8 +7,9 @@
     "dev": "vite",
     "lint": "eslint .",
     "build": "tsc && vite build",
+    "test:types": "tsc --noEmit",
     "preview": "vite preview",
-    "deploy": "yarn build && npx @storyblok/field-plugin-cli@latest deploy"
+    "deploy": "npm run build && npx @storyblok/field-plugin-cli@latest deploy"
   },
   "dependencies": {
     "@storyblok/field-plugin": "0.0.1-beta.4",
@@ -21,7 +22,7 @@
     "@typescript-eslint/eslint-plugin": "6.1.0",
     "@typescript-eslint/parser": "6.1.0",
     "@vitejs/plugin-react": "^4.7.0",
-    "eslint": "latest",
+    "eslint": "^8.50.0",
     "eslint-plugin-react": "7.30.0",
     "typescript": "5.1.6",
     "vite": "^6.4.6",

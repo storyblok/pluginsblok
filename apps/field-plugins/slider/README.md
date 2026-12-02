@@ -22,26 +22,28 @@ A field plugin for Storyblok that allow users to select a number value from a ra
 
 ```bash
 # install dependencies
-yarn install
+pnpm install
 
 # start the dev server and open the printed Sandbox link
-yarn dev
+pnpm dev
 
 # run the tests
-yarn test
+pnpm test
 
 # deploy the plugin using our @storyblok/field-plugin-cli
-yarn deploy
+pnpm run deploy
 ```
 
-`yarn deploy` asks for your [personal access token](https://app.storyblok.com/#/me/account?tab=token), the plugin's name, and where to add it (My Plugins, Organization, or Partner Portal).
+> We use pnpm, but npm and Yarn work too. In a copy of this plugin outside the repository, run `pnpm approve-builds` after `pnpm install`.
+
+`pnpm run deploy` asks for your [personal access token](https://app.storyblok.com/#/me/account?tab=token), the plugin's name, and where to add it (My Plugins, Organization, or Partner Portal).
 
 ## Upgrading from the Vue 2 version
 
 This plugin now uses Vue 3 and [@storyblok/field-plugin](https://www.storyblok.com/docs/plugins/field-plugins). The way you build and deploy it has changed:
 
-- There is no `dist/production.js` to paste into the field plugin editor anymore. Deploy with `yarn deploy` instead.
-- To update an existing plugin, deploy with the same name and choose to update it, for example `yarn deploy --name <your-plugin-name>`.
+- There is no `dist/production.js` to paste into the field plugin editor anymore. Deploy with `pnpm run deploy` instead.
+- To update an existing plugin, deploy with the same name and choose to update it, for example `pnpm run deploy --name <your-plugin-name>`.
 - During the update, the CLI asks whether the options from `field-plugin.config.json` should replace the plugin options. Answer **Yes**. The option values you set on your fields stay the same.
 - Content saved by the Vue 2 version still works. The content shape (`plugin`, `value`) has not changed.
 

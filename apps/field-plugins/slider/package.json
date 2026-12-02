@@ -17,7 +17,7 @@
     "lint": "eslint .",
     "prettier": "prettier --check .",
     "test": "vitest run",
-    "deploy": "yarn build && npx @storyblok/field-plugin-cli@latest deploy"
+    "deploy": "npm run build && npx @storyblok/field-plugin-cli@latest deploy"
   },
   "dependencies": {
     "@storyblok/field-plugin": "^1.7.1",

@@ -4,6 +4,8 @@ packages:
   - packages/field-plugin/packages/*
   - packages/field-plugin/packages/cli/templates/*
   - packages/field-plugin/packages/lib-helpers/*
+  # field plugin examples
+  - apps/field-plugins/*
   # plugin monorepo internal tools
   - tools/*
 catalog:
@@ -24,6 +26,7 @@ allowBuilds:
   core-js: true
   esbuild: true
   nx: true
+  vue-demi: true
 packageExtensions:
   # @vue/test-utils 2 requires vue but doesn't declare it, so in this workspace
   # it loads the hoisted Vue 2 of the vue2 template.
