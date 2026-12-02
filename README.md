@@ -158,7 +158,7 @@ See the [pluginsblok-cli tool](tools/pluginsblok) for detailed documentation and
 
 ## 📄 Contributing
 
-We welcome contributions! Please see our [Contributing Guide](CONTRIBUTING.md) for details on:
+We welcome contributions! Please see our [Contributing Guide](packages/field-plugin/CONTRIBUTING.md) for details on:
 
 - Code style and standards
 - Pull request process
