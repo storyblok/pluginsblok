@@ -1,5 +1,6 @@
 import { toRaw, isProxy, isRef, unref } from 'vue'
 
+// eslint-disable-next-line @typescript-eslint/no-explicit-any -- walks values of any shape
 export function convertToRaw(value: any): any {
   let rawValue = value
   if (isProxy(rawValue)) {

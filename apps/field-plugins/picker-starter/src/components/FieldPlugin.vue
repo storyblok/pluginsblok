@@ -15,7 +15,7 @@ const content = computed(() => {
   return typeof content === 'object' ? content : { name: pluginName }
 })
 
-const setValue = (content: any) => {
+const setValue = (content: Record<string, unknown>) => {
   plugin.actions?.setContent({
     plugin: pluginName,
     ...content,

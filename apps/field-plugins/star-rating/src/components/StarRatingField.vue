@@ -9,20 +9,16 @@ const plugin = useFieldPlugin()
 const model = ref(0);
 const hoverValue = ref(0)
 const hoverActive = ref(false)
-const isAmountValid = ref(true)
+const amountOption = computed(() => parseInt(plugin.data.options.amount, 10))
+
+const isAmountValid = computed(
+  () => !plugin.data.options.amount || (!isNaN(amountOption.value) && amountOption.value > 0),
+)
 
 const amount = computed(() => {
   const defaultAmount = 5;
 
-  if (plugin.data.options.amount) {
-    const amountOption = parseInt(plugin.data.options.amount, 10);
-
-    isAmountValid.value = !isNaN(amountOption) && amountOption > 0
-
-    return isAmountValid.value ? amountOption : defaultAmount;
-  }
-
-  return defaultAmount;
+  return plugin.data.options.amount && isAmountValid.value ? amountOption.value : defaultAmount;
 })
 
 watch(amount, () => {

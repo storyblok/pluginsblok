@@ -21,15 +21,15 @@ createFieldPlugin((newState) => {
       const keys = Object.keys(newState.data) as Array<keyof FieldPluginData>
       keys.forEach((key) => {
         if (typeof plugin.data[key] === 'object') {
-          // @ts-ignore not sure how to solve this
+          // @ts-expect-error not sure how to solve this
           Object.assign(plugin.data[key], newState.data[key])
         } else {
-          // @ts-ignore not sure how to solve this
+          // @ts-expect-error not sure how to solve this
           plugin.data[key] = newState.data[key]
         }
       })
     } else {
-      // @ts-ignore if `plugin.type` just became 'loaded', then `plugin.data` is still undefined.
+      // @ts-expect-error if `plugin.type` just became 'loaded', then `plugin.data` is still undefined.
       // So this is a valid else-branch.
       plugin.data = newState.data
     }

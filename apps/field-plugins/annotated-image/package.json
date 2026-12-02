@@ -24,6 +24,7 @@
   "scripts": {
     "dev": "vite",
     "build": "vite build",
+    "lint": "eslint .",
     "preview": "vite preview",
     "deploy": "npm run build && npx @storyblok/field-plugin-cli@latest deploy"
   },
@@ -33,8 +34,13 @@
     "vue": "^3.5.44"
   },
   "devDependencies": {
+    "@eslint/js": "^10.0.1",
     "@vitejs/plugin-vue": "^6.0.10",
+    "eslint": "^10.13.0",
+    "eslint-plugin-vue": "^10.13.0",
+    "globals": "^17.13.0",
     "vite": "7.3.8",
-    "vite-plugin-css-injected-by-js": "4.0.1"
+    "vite-plugin-css-injected-by-js": "4.0.1",
+    "vue-eslint-parser": "^10.4.1"
   }
 }
