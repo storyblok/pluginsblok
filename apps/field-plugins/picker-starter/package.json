@@ -10,7 +10,7 @@
     "preview": "vite preview",
     "prettier": "prettier --check .",
     "lint": "eslint .",
-    "test": "vitest",
+    "test": "vitest run",
     "test:types": "vue-tsc --noEmit",
     "deploy": "npm run build && npx @storyblok/field-plugin-cli@latest deploy"
   },
