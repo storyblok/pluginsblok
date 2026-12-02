@@ -9,6 +9,8 @@ const App: FunctionComponent = () => {
     return <Loading />
   } else if (plugin.type === 'error') {
     return <Error error={plugin.error} />
+  } else if (!plugin.data.options.HOST_URL) {
+    return <p>Set the HOST_URL option to the URL of the hosted plugin.</p>
   } else {
     return <FieldPlugin hostUrl={plugin.data.options.HOST_URL} />
   }
