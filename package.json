@@ -14,10 +14,6 @@
     "docs:field-plugins": "pnpm --filter field-plugins-readme run docs"
   },
   "packageManager": "pnpm@12.19.0",
-  "workspaces": [
-    "packages/*",
-    "tools/*"
-  ],
   "devDependencies": {
     "@commitlint/cli": "^19.8.1",
     "@commitlint/config-conventional": "^19.8.1",
