@@ -10,13 +10,10 @@
     "lint": "nx run-many --target=lint",
     "lint:fix": "nx run-many --target=lint --fix",
     "lint:affected": "nx affected:lint",
-    "build": "nx run-many --target=build"
+    "build": "nx run-many --target=build",
+    "docs:field-plugins": "pnpm --filter field-plugins-readme run docs"
   },
   "packageManager": "pnpm@12.19.0",
-  "workspaces": [
-    "packages/*",
-    "tools/*"
-  ],
   "devDependencies": {
     "@commitlint/cli": "^19.8.1",
     "@commitlint/config-conventional": "^19.8.1",

@@ -64,7 +64,10 @@ jobs:
           fetch-tags: true
           persist-credentials: false
 
+      # No caches: this job must not build from files other workflows wrote.
       - uses: ./.github/actions/setup-node
+        with:
+          cache: "false"
 
       - name: Run tests, linting and building
         run: pnpm nx run-many --target=test --parallel=3 -p="tag:npm:public"
@@ -110,7 +113,10 @@ jobs:
           # forces nx's `git.push` default to true.
           persist-credentials: true
 
+      # No caches: this job must not build from files other workflows wrote.
       - uses: ./.github/actions/setup-node
+        with:
+          cache: "false"
 
       - name: Configure Git
         run: |

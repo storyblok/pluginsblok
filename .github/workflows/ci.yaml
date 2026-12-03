@@ -18,6 +18,9 @@ env:
   HUSKY: 0
   NX_REJECT_UNKNOWN_LOCAL_CACHE: 0
 
+permissions:
+  contents: read
+
 jobs:
   build:
     environment: test

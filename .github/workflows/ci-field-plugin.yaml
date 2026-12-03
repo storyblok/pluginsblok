@@ -16,6 +16,9 @@ on:
 env:
   NX_REJECT_UNKNOWN_LOCAL_CACHE: 0
 
+permissions:
+  contents: read
+
 jobs:
   check:
     name: Lint & build templates

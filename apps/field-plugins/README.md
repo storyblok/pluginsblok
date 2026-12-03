@@ -68,7 +68,7 @@ The examples are part of the repository's pnpm workspace and share one lockfile,
 3. Regenerate the README.md with the following command
 
 ```bash
-yarn docs
+pnpm docs:field-plugins
 ```
 
 4. Open a new pull request with your example. ⚡️
@@ -84,7 +84,7 @@ If you want to be listed in the [Example Repositories](#example-repositories), f
 2. Regenerate the README.md with the following command
 
 ```bash
-yarn docs
+pnpm docs:field-plugins
 ```
 
 3. Open a new pull request with your example. ⚡️

@@ -12,6 +12,9 @@ on:
       - "apps/space-tool-plugins/**"
       - ".github/workflows/ci-space-tool-templates.yml"
 
+permissions:
+  contents: read
+
 jobs:
   build:
     runs-on: ubuntu-latest
