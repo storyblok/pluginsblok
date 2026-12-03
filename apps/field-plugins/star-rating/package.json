@@ -12,7 +12,7 @@
     "deploy": "npm run build && npx @storyblok/field-plugin-cli@latest deploy"
   },
   "dependencies": {
-    "@storyblok/field-plugin": "0.0.1-beta.2",
+    "@storyblok/field-plugin": "^1.7.2",
     "vue": "^3.5.44"
   },
   "devDependencies": {

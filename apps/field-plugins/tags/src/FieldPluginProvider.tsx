@@ -12,7 +12,7 @@ import {
 import { ReactNode } from 'react'
 
 export const FieldPluginContext = createContext<
-  Extract<FieldPluginResponse, { type: 'loaded' }> | undefined
+  Extract<FieldPluginResponse<unknown>, { type: 'loaded' }> | undefined
 >(undefined)
 
 type Props = {
@@ -26,11 +26,11 @@ export const FieldPluginProvider: FunctionComponent<Props> = ({
   Loading,
   children,
 }) => {
-  const [state, setState] = useState<FieldPluginResponse>({
+  const [state, setState] = useState<FieldPluginResponse<unknown>>({
     type: 'loading',
   })
 
-  useEffect(() => createFieldPlugin(setState), [])
+  useEffect(() => createFieldPlugin({ onUpdateState: setState }), [])
 
   if (state.type === 'loading') {
     return Loading ? <Loading /> : <></>

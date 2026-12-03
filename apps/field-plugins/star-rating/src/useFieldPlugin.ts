@@ -2,7 +2,7 @@ import { FieldPluginResponse } from '@storyblok/field-plugin'
 import { inject } from 'vue'
 
 export function useFieldPlugin() {
-  const plugin = inject<FieldPluginResponse>(
+  const plugin = inject<FieldPluginResponse<unknown>>(
     'field-plugin',
     () => {
       throw new Error(
@@ -18,5 +18,5 @@ export function useFieldPlugin() {
     )
   }
 
-  return plugin as Extract<FieldPluginResponse, { type: 'loaded' }>
+  return plugin as Extract<FieldPluginResponse<unknown>, { type: 'loaded' }>
 }
