@@ -19,6 +19,16 @@ A version of the hosted field plugin, has already been published and is free to 
 3. Select **Field Type** as **Plugin**.
 4. In the **Custom Type** input, choose **sb-hosted-plugin**.
 5. Copy and paste the URL of your field plugin under Add options → `HOST_URL`. (e.g. `http://localhost:8080`)
+6. In your field plugin, set `targetOrigin` to the address where the hosted plugin runs (for example `http://localhost:8080` when you run it locally). Your plugin's parent window is the hosted plugin, not Storyblok, so without it the browser blocks the messages.
+
+   ```ts
+   createFieldPlugin({
+     onUpdateState: setState,
+     targetOrigin: 'http://localhost:8080',
+   })
+   ```
+
+   `useFieldPlugin()` from `@storyblok/field-plugin/react` or `@storyblok/field-plugin/vue3` takes the same option.
 
 ## Next Steps
 

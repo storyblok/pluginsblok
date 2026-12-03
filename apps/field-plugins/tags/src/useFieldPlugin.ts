@@ -3,7 +3,7 @@ import { useContext } from 'react'
 import { FieldPluginContext } from './FieldPluginProvider'
 
 export const useFieldPlugin = (): Extract<
-  FieldPluginResponse,
+  FieldPluginResponse<unknown>,
   { type: 'loaded' }
 > => {
   const plugin = useContext(FieldPluginContext)

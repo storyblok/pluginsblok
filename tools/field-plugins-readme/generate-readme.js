@@ -4,6 +4,8 @@ const url = require('url')
 const markdownMagic = require('markdown-magic') // eslint-disable-line
 const globby = require('markdown-magic').globby // eslint-disable-line
 
+const fieldPluginsDir = path.resolve(__dirname, '../../apps/field-plugins')
+
 const toTitleCase = (str) => {
   // eslint-disable-line
   return str.replace(
@@ -39,7 +41,7 @@ const config = {
     In README.md the below function will add a list from Readme files in the folders
      */
     EXAMPLE_TABLE() {
-      const globBase = path.resolve(__dirname, './*/README.md')
+      const globBase = path.join(fieldPluginsDir, '*/README.md')
       const examples = globby.sync([
         globBase,
         '!README.md',
@@ -117,7 +119,7 @@ const config = {
     */
 
     COMMUNITY_EXAMPLES_TABLE() {
-      const exampleFile = path.join(__dirname, 'community-examples.json')
+      const exampleFile = path.join(fieldPluginsDir, 'community-examples.json')
       const examples = JSON.parse(fs.readFileSync(exampleFile, 'utf8'))
       // Make table header
       let md = '| Example | Author |\n'
@@ -140,7 +142,7 @@ const config = {
   },
 }
 
-const markdownPath = path.join(__dirname, 'README.md')
+const markdownPath = path.join(fieldPluginsDir, 'README.md')
 
 markdownMagic(markdownPath, config, () => {
   console.log('Docs updated!') // eslint-disable-line

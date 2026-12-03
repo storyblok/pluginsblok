@@ -7,10 +7,10 @@ import {
 } from '@storyblok/field-plugin'
 import { convertToRaw } from '../utils'
 
-const plugin = reactive<FieldPluginResponse>({
+const plugin = reactive<FieldPluginResponse<unknown>>({
   type: 'loading',
 })
-createFieldPlugin((newState) => {
+createFieldPlugin({ onUpdateState: (newState) => {
   plugin.type = newState.type
   plugin.error = newState.error
 
@@ -18,7 +18,7 @@ createFieldPlugin((newState) => {
   // we're assigning each property into `plugin.data`.
   if (newState.type === 'loaded') {
     if (plugin.data) {
-      const keys = Object.keys(newState.data) as Array<keyof FieldPluginData>
+      const keys = Object.keys(newState.data) as Array<keyof FieldPluginData<unknown>>
       keys.forEach((key) => {
         if (typeof plugin.data[key] === 'object') {
           // @ts-expect-error not sure how to solve this
@@ -39,13 +39,13 @@ createFieldPlugin((newState) => {
     plugin.actions = {
       ...newState.actions,
       setContent: (newContent: unknown) => {
-        newState.actions.setContent(convertToRaw(newContent))
+        return newState.actions.setContent(convertToRaw(newContent))
       },
     }
   } else {
     plugin.actions = undefined
   }
-})
+} })
 provide('field-plugin', plugin)
 </script>
 

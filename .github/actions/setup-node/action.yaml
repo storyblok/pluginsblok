@@ -1,9 +1,15 @@
 name: Setup Node
 description: Setup node
+inputs:
+  cache:
+    description: Restore and save the pnpm and Nx caches
+    required: false
+    default: "true"
 runs:
   using: "composite"
   steps:
     - uses: ./.github/actions/cache-monorepo
+      if: inputs.cache == 'true'
 
     - name: Install pnpm
       uses: pnpm/action-setup@73e46992e05b19abd31f2f3c20e0e7370d762115 # v6.1.1
@@ -12,7 +18,7 @@ runs:
       uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
       with:
         node-version-file: ".nvmrc"
-        cache: "pnpm"
+        cache: ${{ inputs.cache == 'true' && 'pnpm' || '' }}
 
     - name: Install dependencies
       shell: bash
