@@ -8,6 +8,9 @@ on:
       - "tools/field-plugins-readme/**"
       - ".github/workflows/field-plugins-readme.yml"
 
+permissions:
+  contents: read
+
 jobs:
   readme:
     runs-on: ubuntu-slim
