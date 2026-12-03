@@ -44,6 +44,7 @@ const promptRepoName = async (dir: string) => {
 }
 
 const YARN_VERSION = '4.18.1'
+const PNPM_VERSION = '12.19.0'
 
 const specifyPackageManager = ({
   packageManager,
@@ -59,7 +60,9 @@ const specifyPackageManager = ({
 
     json['scripts']['add-plugin'] += ` --packageManager ${packageManager}`
     json['packageManager'] =
-      packageManager === 'yarn' ? `yarn@${YARN_VERSION}` : 'pnpm@8.14.0'
+      packageManager === 'yarn'
+        ? `yarn@${YARN_VERSION}`
+        : `pnpm@${PNPM_VERSION}`
 
     writeFileSync(
       resolve(repoDir, 'package.json'),
@@ -126,7 +129,8 @@ export const createMonorepo: CreateMonorepoFunc = async ({
   if (packageManager === 'pnpm') {
     writeFileSync(
       resolve(repoDir, 'pnpm-workspace.yaml'),
-      `packages:\n  - 'packages/*'\n`,
+      // pnpm only runs the build scripts listed in `allowBuilds`
+      `packages:\n  - 'packages/*'\nallowBuilds:\n  esbuild: true\n`,
     )
   }
 

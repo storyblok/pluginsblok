@@ -62,13 +62,20 @@ jobs:
         run: pnpm nx run @storyblok/manifest-helper:test
 
   cli-smoke:
-    name: CLI smoke test (${{ matrix.structure }}/${{ matrix.template }})
+    name: CLI smoke test (${{ matrix.structure }}/${{ matrix.template }}/${{ matrix.packageManager }})
     runs-on: ubuntu-latest
     strategy:
       fail-fast: false
       matrix:
         template: [js, react, vue2, vue3]
         structure: [standalone, monorepo]
+        packageManager: [npm]
+        # pnpm monorepos get their own pnpm version and workspace file from the CLI
+        include:
+          - { template: js, structure: monorepo, packageManager: pnpm }
+          - { template: react, structure: monorepo, packageManager: pnpm }
+          - { template: vue2, structure: monorepo, packageManager: pnpm }
+          - { template: vue3, structure: monorepo, packageManager: pnpm }
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
@@ -92,7 +99,7 @@ jobs:
             --dir "$RUNNER_TEMP" \
             --template ${{ matrix.template }} \
             --structure ${{ matrix.structure }} \
-            --packageManager npm \
+            --packageManager ${{ matrix.packageManager }} \
             --repoName smoke-repo \
             --pluginName smoke-plugin
 
@@ -102,7 +109,11 @@ jobs:
       # (smoke-repo) and builds the plugin through its npm workspace.
       - name: Install & build scaffolded plugin
         run: |
-          if [ "${{ matrix.structure }}" = "monorepo" ]; then
+          if [ "${{ matrix.packageManager }}" = "pnpm" ]; then
+            cd "$RUNNER_TEMP/smoke-repo"
+            pnpm install
+            pnpm --filter smoke-plugin run build
+          elif [ "${{ matrix.structure }}" = "monorepo" ]; then
             cd "$RUNNER_TEMP/smoke-repo"
             npm install
             npm run build --workspace=smoke-plugin

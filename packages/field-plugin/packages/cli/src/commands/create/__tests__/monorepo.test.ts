@@ -1,4 +1,4 @@
-import { readdir } from 'fs/promises'
+import { readdir, readFile } from 'fs/promises'
 import tempDir from 'temp-dir'
 import { add } from '../../add'
 import { createMonorepo } from '../monorepo'
@@ -89,5 +89,25 @@ describe('monorepo', () => {
         "vite-env.d.ts",
       ]
     `)
+  })
+
+  it('creates a monorepo structure with pnpm', async () => {
+    const { repoName, dir } = await createMonorepoSilently({
+      packageManager: 'pnpm',
+    })
+    const repoDir = `${dir}/${repoName}`
+
+    const packageJson = JSON.parse(
+      await readFile(`${repoDir}/package.json`, 'utf8'),
+    )
+    expect(packageJson.packageManager).toBe('pnpm@12.19.0')
+    expect(await readFile(`${repoDir}/pnpm-workspace.yaml`, 'utf8'))
+      .toMatchInlineSnapshot(`
+        "packages:
+          - 'packages/*'
+        allowBuilds:
+          esbuild: true
+        "
+      `)
   })
 })
