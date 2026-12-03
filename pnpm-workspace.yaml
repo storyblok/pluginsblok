@@ -27,6 +27,9 @@ allowBuilds:
   esbuild: true
   nx: true
   vue-demi: true
+overrides:
+  # markdown-magic pulls an old, vulnerable toml (MNT-1879)
+  toml: ^5.0.1
 packageExtensions:
   # @vue/test-utils 2 requires vue but doesn't declare it, so in this workspace
   # it loads the hoisted Vue 2 of the vue2 template.

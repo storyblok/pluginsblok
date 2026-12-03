@@ -14,36 +14,68 @@ on:
       - ".github/workflows/field-type-examples.yml"
 
 jobs:
-  build:
+  workspace:
     runs-on: ubuntu-latest
-    strategy:
-      matrix:
-        plugin:
-          - apps/field-plugins/code-block/
-          - apps/field-plugins/palette/
-          - apps/field-plugins/picker-starter/
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           persist-credentials: false
       - uses: ./.github/actions/setup-node
 
-      - name: Run Prettier if script exists
-        run: pnpm run --if-present prettier
-        working-directory: ${{ matrix.plugin }}
+      - name: Prettier
+        run: pnpm --filter "./apps/field-plugins/*" run --if-present prettier
 
       - name: Lint
-        run: pnpm run lint
-        working-directory: ${{ matrix.plugin }}
+        run: pnpm --filter "./apps/field-plugins/*" run lint
 
-      - name: Run test:types if script exists
-        run: pnpm run --if-present test:types
-        working-directory: ${{ matrix.plugin }}
+      - name: Type-check
+        run: pnpm --filter "./apps/field-plugins/*" run --if-present test:types
 
       - name: Test
-        run: pnpm run test
-        working-directory: ${{ matrix.plugin }}
+        run: pnpm --filter "./apps/field-plugins/*" run --if-present test
 
       - name: Build
-        run: pnpm run build
-        working-directory: ${{ matrix.plugin }}
+        run: pnpm --filter "./apps/field-plugins/*" run build
+
+  copied:
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        plugin:
+          - annotated-image
+          - code-block
+          - folder-selection
+          - hosted-plugin
+          - palette
+          - picker-starter
+          - slider
+          - star-rating
+          - tags
+    env:
+      PLUGIN: ${{ matrix.plugin }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+        with:
+          node-version-file: apps/field-plugins/${{ matrix.plugin }}/.nvmrc
+
+      - name: Copy the plugin out of the repository
+        run: |
+          cp -R "apps/field-plugins/$PLUGIN" "$RUNNER_TEMP/$PLUGIN"
+          echo "PLUGIN_DIR=$RUNNER_TEMP/$PLUGIN" >> "$GITHUB_ENV"
+
+      - name: Install
+        run: npm install --no-audit --no-fund
+        working-directory: ${{ env.PLUGIN_DIR }}
+
+      - name: Lint
+        run: npm run lint
+        working-directory: ${{ env.PLUGIN_DIR }}
+
+      - name: Build
+        run: npm run build
+        working-directory: ${{ env.PLUGIN_DIR }}
