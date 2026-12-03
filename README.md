@@ -1,5 +1,5 @@
 <div align="center">
-  <a href="https://www.storyblok.com?utm_source=github.com&utm_medium=readme&utm_campaign=monoblok" align="center">
+  <a href="https://www.storyblok.com?utm_source=github.com&utm_medium=readme&utm_campaign=pluginsblok" align="center">
     <img src="https://raw.githubusercontent.com/storyblok/.github/refs/heads/main/profile/public/github-banner.png" alt="Storyblok Logo">
   </a>
   <h1 align="center">Pluginsblok</h1>
@@ -15,7 +15,7 @@
   <a href="https://twitter.com/intent/follow?screen_name=storyblok">
     <img src="https://img.shields.io/badge/Follow-%40storyblok-8d60ff?style=appveyor&logo=twitter" alt="Follow @Storyblok" />
   </a>
-  <a href="https://app.storyblok.com/#!/signup?utm_source=github.com&utm_medium=readme&utm_campaign=monoblok">
+  <a href="https://app.storyblok.com/#!/signup?utm_source=github.com&utm_medium=readme&utm_campaign=pluginsblok">
     <img src="https://img.shields.io/badge/Try%20Storyblok-Free-8d60ff?style=appveyor&logo=data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAB4AAAAeCAYAAAA7MK6iAAAABGdBTUEAALGPC/xhBQAAADhlWElmTU0AKgAAAAgAAYdpAAQAAAABAAAAGgAAAAAAAqACAAQAAAABAAAAHqADAAQAAAABAAAAHgAAAADpiRU/AAACRElEQVRIDWNgGGmAEd3D3Js3LPrP8D8WXZwSPiMjw6qvPoHhyGYwIXNAbGpbCjbzP0MYuj0YFqMroBV/wCxmIeSju64eDNzMBJUxvP/9i2Hnq5cM1devMnz984eQsQwETeRhYWHgIcJiXqC6VHlFBjUeXgav40cIWkz1oLYXFmGwFBImaDFBHyObcOzdW4aSq5eRhRiE2dgYlpuYoYSKJi8vw3GgWnyAJIs/AuPu4scPGObd/fqVQZ+PHy7+6udPOBsXgySLDfn5GRYYmaKYJcXBgWLpsx8/GPa8foWiBhuHJIsl2DkYQqWksZkDFgP5PObcKYYff//iVAOTIDlx/QPqRMb/YSYBaWlOToZIaVkGZmAZSQiQ5OPtwHwacuo4iplMQEu6tXUZMhSUGDiYmBjylFQYvv/7x9B04xqKOnQOyT5GN+Df//8M59ASXKyMHLoyDD5JPtbj42OYrm+EYgg70JfuYuIoYmLs7AwMjIzA+uY/zjAnyWJpDk6GOFnCvrn86SOwmsNtKciVFAc1ileBHFDC67lzG10Yg0+SjzF0ownsf/OaofvOLYaDQJoQIGix94ljv1gIZI8Pv38zPvj2lQWYf3HGKbpDCFp85v07NnRN1OBTPY6JdRSGxcCw2k6sZuLVMZ5AV4s1TozPnGGFKbz+/PE7IJsHmC//MDMyhXBw8e6FyRFLv3Z0/IKuFqvFyIqAzd1PwBzJw8jAGPfVx38JshwlbIygxmYY43/GQmpais0ODDHuzevLMARHBcgIAQAbOJHZW0/EyQAAAABJRU5ErkJggg==" alt="Follow @Storyblok" />
   </a>
 </p>
@@ -30,7 +30,7 @@ This monorepo contains all official plugin Storyblok libraries, SDK, CLI and sta
 | ------------------------------------------------------------ | ----------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------ |
 | [@storyblok/app-extension-auth](packages/app-extension-auth) | A JavaScript library for managing authentication for Storyblok plugins. | [![](https://img.shields.io/npm/v/@storyblok/app-extension-auth?color=8d60ff&label=%20)](https://www.npmjs.com/package/@storyblok/app-extension-auth) | [![](https://img.shields.io/npm/dm/@storyblok/app-extension-auth?color=8d60ff&label=%20)](https://www.npmjs.com/package/@storyblok/app-extension-auth) |
 | [@storyblok/field-plugin](packages/field-plugin)             | Core JavaScript library for developing Storyblok Field Plugins.         | [![](https://img.shields.io/npm/v/@storyblok/field-plugin?color=8d60ff&label=%20)](https://www.npmjs.com/package/@storyblok/field-plugin)             | [![](https://img.shields.io/npm/dm/@storyblok/field-plugin?color=8d60ff&label=%20)](https://www.npmjs.com/package/@storyblok/field-plugin)             |
-| [@storyblok/field-plugin-cli](packages/field-plugin-cli)     | A CLI package that helps you create and deploy Field Plugins.           | [![](https://img.shields.io/npm/v/@storyblok/field-plugin-cli?color=8d60ff&label=%20)](https://www.npmjs.com/package/@storyblok/field-plugin-cli)     | [![](https://img.shields.io/npm/dm/@storyblok/field-plugin-cli?color=8d60ff&label=%20)](https://www.npmjs.com/package/@storyblok/field-plugin-cli)     |
+| [@storyblok/field-plugin-cli](packages/field-plugin/packages/cli) | A CLI package that helps you create and deploy Field Plugins.           | [![](https://img.shields.io/npm/v/@storyblok/field-plugin-cli?color=8d60ff&label=%20)](https://www.npmjs.com/package/@storyblok/field-plugin-cli)     | [![](https://img.shields.io/npm/dm/@storyblok/field-plugin-cli?color=8d60ff&label=%20)](https://www.npmjs.com/package/@storyblok/field-plugin-cli)     |
 
 ### Starter Templates
 
@@ -38,15 +38,6 @@ This monorepo contains all official plugin Storyblok libraries, SDK, CLI and sta
 | ------------------------------------------------------- | ----------------------------------------------------------------------- |
 | [Field Plugin samples](apps/field-plugins)              | A collection of Custom FieldType plugins by the community.              |
 | [Tool & Space Plugin starters](apps/space-tool-plugins) | A collection of starter templates for Storyblok Tool and Space Plugins. |
-
-## 🚧 Migration Status
-
-This repository represents an ongoing migration from a polyrepo structure to a unified monorepo. While we're actively working on this transition, please note:
-
-- All new development should be done in this repository
-- Existing packages are being migrated gradually
-- Some packages may still be in their original repositories during the transition
-- We're working to ensure a smooth migration with minimal disruption
 
 ## 🛠️ Development
 
@@ -158,12 +149,7 @@ See the [pluginsblok-cli tool](tools/pluginsblok) for detailed documentation and
 
 ## 📄 Contributing
 
-We welcome contributions! Please see our [Contributing Guide](CONTRIBUTING.md) for details on:
-
-- Code style and standards
-- Pull request process
-- Development workflow
-- Testing requirements
+We welcome contributions! The [Field Plugin contributing guide](packages/field-plugin/CONTRIBUTING.md) covers the Field Plugin SDK, CLI and templates: commit conventions, pull requests, development and testing.
 
 ## 📄 License
 
