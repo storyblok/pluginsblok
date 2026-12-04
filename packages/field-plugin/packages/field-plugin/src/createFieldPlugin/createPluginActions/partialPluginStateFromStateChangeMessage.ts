@@ -34,6 +34,10 @@ export const pluginStateFromStateChangeMessage = <Content>(
     isAIEnabled: message.isAIEnabled ?? false,
     uid: message.uid ?? undefined,
     content: validateResult.content,
+    validationError:
+      typeof validateResult.error === 'string'
+        ? validateResult.error
+        : undefined,
     isModalOpen: message.isModalOpen,
     releases: message.releases,
     releaseId: message.releaseId,

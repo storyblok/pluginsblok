@@ -6,6 +6,7 @@ import { StoryData } from '../messaging'
 export type FieldPluginData<Content> = {
   isModalOpen: boolean
   content: Content
+  validationError?: string
   options: Record<string, string>
   spaceId: number | undefined
   userId: number | undefined
