@@ -30,7 +30,8 @@ allowBuilds:
 overrides:
   # markdown-magic pulls an old, vulnerable toml (MNT-1879)
   toml: ^5.0.1
-  # mkdist's optional vue-tsc peer pulls the vulnerable vue-tsc 2.2.8 (MNT-2553)
+  # mkdist's optional vue-tsc peer pulls the vulnerable vue-tsc 2.2.8 (MNT-2553).
+  # Remove once no package uses unbuild 2 (mkdist >= 2.4 supports vue-tsc 3).
   'mkdist>vue-tsc': ^3.3.12
 packageExtensions:
   # @vue/test-utils 2 requires vue but doesn't declare it, so in this workspace
