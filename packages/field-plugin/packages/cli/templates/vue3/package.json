@@ -27,6 +27,6 @@
     "vite": "catalog:",
     "vite-plugin-css-injected-by-js": "3.1.0",
     "vitest": "catalog:",
-    "vue-tsc": "2.2.8"
+    "vue-tsc": "3.4.1"
   }
 }
