@@ -9594,11 +9594,8 @@ packages:
     resolution: {integrity: sha512-b/8GRMdnY4cqkfCLyaFpTGIv1qwfi3oT0mWaepwT++6Z/ZrYehNfZZ2JDKVLKGhNoEkS3IIB1ELtCT0XS5DtOA==}
     engines: {node: '>=20.0.0'}
 
-  tinyexec@1.0.1:
-    resolution: {integrity: sha512-5uC6DDlmeqiOwCPmK9jMSdOuZTh8bU39Ys6yidB+UTt5hfZUPGAypSgFRiEp+jbi9qH40BLDvy85jIU88wKSqw==}
-
-  tinyexec@1.4.0:
-    resolution: {integrity: sha512-PV6lIcJQh57aFeJDwx16JNHmgFRh5xguzallrDW1qe8nAghYgr5MKz2K5k7wEyV/ygZhdnIAP8+HZSarHPBCsg==}
+  tinyexec@1.5.1:
+    resolution: {integrity: sha512-ncVVchJeBcLMSNzA59tp8kx2Z6KYoQxMexzwWxBAA5NctPBN2iJxAlfRAgIGAnnTCevY3MPO0MA2aPE070LYfw==}
     engines: {node: '>=18'}
 
   tinyglobby@0.2.14:
@@ -11510,7 +11507,7 @@ snapshots:
       '@commitlint/load': 19.8.1(@types/node@22.18.0)(typescript@5.9.2)
       '@commitlint/read': 19.8.1
       '@commitlint/types': 19.8.1
-      tinyexec: 1.0.1
+      tinyexec: 1.5.1
       yargs: 17.7.2
     transitivePeerDependencies:
       - '@types/node'
@@ -11584,7 +11581,7 @@ snapshots:
       '@commitlint/types': 19.8.1
       git-raw-commits: 4.0.0
       minimist: 1.2.8
-      tinyexec: 1.0.1
+      tinyexec: 1.5.1
 
   '@commitlint/resolve-extends@19.8.1':
     dependencies:
@@ -20376,9 +20373,7 @@ snapshots:
 
   tinybench@6.2.5: {}
 
-  tinyexec@1.0.1: {}
-
-  tinyexec@1.4.0: {}
+  tinyexec@1.5.1: {}
 
   tinyglobby@0.2.14:
     dependencies:
@@ -21071,7 +21066,7 @@ snapshots:
       picomatch: 4.0.7
       std-env: 4.3.0
       tinybench: 6.2.5
-      tinyexec: 1.4.0
+      tinyexec: 1.5.1
       tinyglobby: 0.2.17
       vite: 6.4.6(@types/node@22.18.0)(jiti@2.5.1)(lightningcss@1.33.0)(sass@1.108.2)(terser@5.51.4)(tsx@4.19.1)(yaml@2.9.0)
       why-is-node-running: 3.2.1
@@ -21094,7 +21089,7 @@ snapshots:
       picomatch: 4.0.7
       std-env: 4.3.0
       tinybench: 6.2.5
-      tinyexec: 1.4.0
+      tinyexec: 1.5.1
       tinyglobby: 0.2.17
       vite: 6.4.6(@types/node@22.18.0)(jiti@2.5.1)(lightningcss@1.33.0)(sass@1.91.0)(terser@5.51.4)(tsx@4.19.1)(yaml@2.9.0)
       why-is-node-running: 3.2.1
@@ -21117,7 +21112,7 @@ snapshots:
       picomatch: 4.0.7
       std-env: 4.3.0
       tinybench: 6.2.5
-      tinyexec: 1.4.0
+      tinyexec: 1.5.1
       tinyglobby: 0.2.17
       vite: 7.3.8(@types/node@22.18.0)(jiti@2.5.1)(lightningcss@1.33.0)(sass@1.91.0)(terser@5.51.4)(tsx@4.19.1)(yaml@2.9.0)
       why-is-node-running: 3.2.1
@@ -21140,7 +21135,7 @@ snapshots:
       picomatch: 4.0.7
       std-env: 4.3.0
       tinybench: 6.2.5
-      tinyexec: 1.4.0
+      tinyexec: 1.5.1
       tinyglobby: 0.2.17
       vite: 8.3.7(@types/node@22.18.0)(esbuild@0.28.2)(jiti@2.5.1)(sass@1.108.2)(terser@5.51.4)(tsx@4.19.1)(yaml@2.9.0)
       why-is-node-running: 3.2.1
@@ -21163,7 +21158,7 @@ snapshots:
       picomatch: 4.0.7
       std-env: 4.3.0
       tinybench: 6.2.5
-      tinyexec: 1.4.0
+      tinyexec: 1.5.1
       tinyglobby: 0.2.17
       vite: 8.3.7(@types/node@22.18.0)(esbuild@0.28.2)(jiti@2.5.1)(sass@1.91.0)(terser@5.51.4)(tsx@4.19.1)(yaml@2.9.0)
       why-is-node-running: 3.2.1
