@@ -11,7 +11,7 @@
     "preview": "vite preview",
     "test": "vitest run",
     "test:types": "tsc --noEmit",
-    "deploy": "field-plugin deploy"
+    "deploy": "npm run build && npx @storyblok/field-plugin-cli@latest deploy"
   },
   "dependencies": {
     "@codemirror/state": "^6.5.2",
@@ -26,7 +26,6 @@
   },
   "devDependencies": {
     "@eslint/js": "^9.39.5",
-    "@storyblok/field-plugin-cli": "^0.0.1-beta.1",
     "@types/react": "^18.0.28",
     "@types/react-dom": "^18.0.11",
     "@vitejs/plugin-react": "^4.7.0",
@@ -39,8 +38,5 @@
     "vite": "^6.4.6",
     "vite-plugin-css-injected-by-js": "3.1.0",
     "vitest": "^5.1.2"
-  },
-  "resolutions": {
-    "vite": "^6.4.6"
   }
 }
