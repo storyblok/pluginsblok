@@ -21,7 +21,8 @@ PRs are squash-merged, and the squashed commit takes the **PR title** as its tit
 | any other type (`perf`, `refactor`, `build`, `chore`, `docs`, ...) | none         |
 
 - A line starting with `BREAKING CHANGE:` in the PR body also makes a major, whatever the title type.
-- Nx decides which packages a commit affects from the files it changes, not from the scope. A scope like `(SHAPE-123)` is only the ticket key, and a `fix` that only touches `apps/` releases nothing.
+- Nx decides which packages a commit affects from the files it changes, not from the scope (`useCommitScope` is off in `nx.json`). A scope like `(SHAPE-123)` is only the ticket key, and a `fix` that only touches `apps/` releases nothing.
+- A package that depends on a changed package gets the same bump, e.g. an SDK `feat` also makes a CLI minor.
 - When reviewing, check the title type and the body as carefully as the code: renaming a PR just before merging changes the release.
 
 ## Releasing with CI
@@ -98,7 +99,7 @@ On its own, `nx release version` only changes the files, so `--git-commit` and `
 
 ```bash
 pnpm nx run-many -t build -p tag:npm:public
-pnpm nx release publish --tag=latest
+pnpm nx release publish --tag=latest   # for a prerelease, use the branch's tag, e.g. --tag=beta
 ```
 
 ## Field plugin SDK and CLI
@@ -108,4 +109,4 @@ Within the field-plugin folder, only `@storyblok/field-plugin` (SDK) and `@story
 The CLI build copies the templates and replaces their `workspace:` and `catalog:` versions with real ones (`scripts/fix-workspace-versions.mjs`). The SDK is pinned exactly to the version on disk (e.g. `"@storyblok/field-plugin": "x.y.z"`). Because Publish runs after Release, the templates get the new SDK version.
 
 - **Publishing both:** the CLI's publish waits for the SDK's, and is skipped if the SDK fails. When publishing the CLI alone (`projects=@storyblok/field-plugin-cli`), make sure its SDK version is already on npm.
-- **An SDK-only release doesn't refresh the templates.** The CLI only releases with its own commits, so after a notable SDK release, release the CLI too.
+- **Releasing the SDK alone** (`projects=@storyblok/field-plugin`) leaves the templates on the old SDK version, so release the CLI with it.
