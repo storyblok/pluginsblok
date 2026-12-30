@@ -44,28 +44,13 @@ The workflow runs three jobs:
 
 The workflow has no input for an explicit version. To set one, see [Releasing by hand](#releasing-by-hand).
 
-### 2. Before publishing
-
-No workflow checks the packed packages, and a broken version on npm can't be cleanly unpublished. On the released branch, pull the version commit and check that no `catalog:` or `workspace:` version is left in the tarballs:
-
-```bash
-pnpm install
-pnpm nx run-many -t build -p tag:npm:public
-out=$(mktemp -d)
-pnpm --filter @storyblok/field-plugin --filter @storyblok/field-plugin-cli --filter @storyblok/app-extension-auth pack --pack-destination "$out"
-for f in "$out"/*.tgz; do mkdir -p "${f%.tgz}" && tar -xzf "$f" -C "${f%.tgz}"; done
-grep -rnE --include=package.json '"(catalog|workspace):' "$out" || echo "No unresolved versions"
-```
-
-Any match means that package isn't ready to publish.
-
-### 3. Publish
+### 2. Publish
 
 Run **Actions → Publish → Run workflow** on the same branch. It builds the packages from the new versions and publishes them with npm trusted publishing (OIDC), which adds provenance. It also waits for a maintainer's approval.
 
 The npm tag comes from the branch: `main` publishes to `latest`, and `beta`, `alpha` or `next` publish to the tag of the same name.
 
-### 4. After publishing
+### 3. After publishing
 
 1. Check the versions on npm, e.g. `npm view @storyblok/field-plugin-cli version`.
 2. For a CLI release, create a plugin with each package manager and structure, and check that it installs and builds:
@@ -109,7 +94,7 @@ git push --follow-tags
 
 On its own, `nx release version` only changes the files, so `--git-commit` and `--git-tag` are needed.
 
-**Publish:** run the Publish workflow as usual, after the [checks before publishing](#2-before-publishing). Publishing from a laptop is a last resort: it needs npm publish rights and an OTP, and the packages get no provenance:
+**Publish:** run the Publish workflow as usual. Publishing from a laptop is a last resort: it needs npm publish rights and an OTP, and the packages get no provenance:
 
 ```bash
 pnpm nx run-many -t build -p tag:npm:public
@@ -124,14 +109,3 @@ The CLI build copies the templates and pins the SDK version from disk, exactly (
 
 - **Publishing both:** the CLI's publish waits for the SDK's, and is skipped if the SDK fails. When publishing the CLI alone (`projects=@storyblok/field-plugin-cli`), make sure its SDK version is already on npm.
 - **An SDK-only release doesn't refresh the templates.** The CLI only releases with its own commits, so after a notable SDK release, release the CLI too.
-
-## Distribution tags
-
-Users install prereleases through their npm tag:
-
-```bash
-npm install @storyblok/field-plugin         # latest stable
-npm install @storyblok/field-plugin@next
-npm install @storyblok/field-plugin@beta
-npm install @storyblok/field-plugin@alpha
-```
