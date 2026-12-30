@@ -15,7 +15,6 @@ updates:
     commit-message:
       # Matches the repo's semantic-PR check (commitlint.yaml).
       prefix: "chore"
-      include: scope
     groups:
       github-actions:
         patterns:
