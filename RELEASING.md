@@ -11,7 +11,7 @@ The publishable packages are the projects tagged `npm:public`: `@storyblok/field
 
 ## How versions are decided
 
-PRs are squash-merged, and the squashed commit takes the **PR title** as its title and the **PR body** as its body. The commits inside a PR don't count. The `Semantic PR Check` workflow checks that the title follows conventional commits.
+PRs are squash-merged, and the squashed commit takes the **PR title** as its title and the **PR body** as its body. The commits inside a PR don't count. The `Semantic PR Check` workflow checks that the title follows conventional commits and has no scope: write `feat: ...`, not `feat(SHAPE-123): ...`, and put the ticket in the PR body.
 
 | PR title                                                           | Version bump |
 | ------------------------------------------------------------------ | ------------ |
@@ -21,7 +21,8 @@ PRs are squash-merged, and the squashed commit takes the **PR title** as its tit
 | any other type (`perf`, `refactor`, `build`, `chore`, `docs`, ...) | none         |
 
 - A line starting with `BREAKING CHANGE:` in the PR body also makes a major, whatever the title type.
-- Nx decides which packages a commit affects from the files it changes, not from the scope (`useCommitScope` is off in `nx.json`). A scope like `(SHAPE-123)` is only the ticket key, and a `fix` that only touches `apps/` releases nothing.
+- Nx decides which packages a commit affects from the files it changes. A `fix` that only touches `apps/` releases nothing, but one that touches root files such as `nx.json` can bump every package.
+- A scope that doesn't name a project turns any bump into a patch, which is why scopes are rejected.
 - A package that depends on a changed package gets the same bump, e.g. an SDK `feat` also makes a CLI minor.
 - When reviewing, check the title type and the body as carefully as the code: renaming a PR just before merging changes the release.
 

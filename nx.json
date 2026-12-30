@@ -45,9 +45,6 @@
   },
   "release": {
     "projectsRelationship": "independent",
-    "conventionalCommits": {
-      "useCommitScope": false
-    },
     "version": {
       "conventionalCommits": true,
       "fallbackCurrentVersionResolver": "disk",
