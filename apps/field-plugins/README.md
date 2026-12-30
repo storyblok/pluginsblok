@@ -43,6 +43,7 @@ The following examples live in their own Github repository.
 <!-- AUTO-GENERATED-CONTENT:START (COMMUNITY_EXAMPLES_TABLE)-->
 | Example | Author |
 |:-------|:------:|
+| **[Centra Field Plugins](https://github.com/tamasigerald/sb-plugins)** <br/> Pick Centra products, categories, brands or collections, order the products of a bundle, and place products on an image | [tamasigerald](http://github.com/tamasigerald) |
 | **[Heroicons Icon Selector ](https://github.com/jpkha/storyblok-fieldtype-heroicons)** <br/> Allows users to select an outline and solid heroicons | [jpkha](http://github.com/jpkha) |
 | **[Hotspot Editor](https://github.com/cartok/storyblok-hotspot-editor)** <br/> A Storyblok field-type to create hotspot images | [cartok](http://github.com/cartok) |
 | **[Storyblok Meta Image](https://github.com/maoberlehner/storyblok-meta-image)** <br/> A Storyblok field-type plugin which provides an image field with meta data | [maoberlehner](http://github.com/maoberlehner) |
