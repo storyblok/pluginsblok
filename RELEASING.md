@@ -1,140 +1,113 @@
 # Release Process
 
-This document details the release process for Storyblok Plugin packages in the monorepo.
+Packages are released in two steps:
 
-## Overview
+1. **Release** sets the new versions, pushes a version commit and tags, and creates the GitHub releases.
+2. **Publish** builds the packages and publishes them to npm.
 
-The release process is split into two main steps:
+Both steps normally run as GitHub Actions workflows. Merging a PR never releases or publishes anything.
 
-1. **Versioning**: Increment versions and create version commits
-2. **Publishing**: Build and publish packages to npm with appropriate distribution tags
+The publishable packages are the projects tagged `npm:public`: `@storyblok/field-plugin`, `@storyblok/field-plugin-cli` and `@storyblok/app-extension-auth`. Each one is versioned on its own.
 
-This separation allows for better control and review of version changes before they are published.
+## How versions are decided
 
-## Versioning
+PRs are squash-merged, and the squashed commit takes the **PR title** as its title and the **PR body** as its body. The commits inside a PR don't count. The `Semantic PR Check` workflow checks that the title follows conventional commits and has no scope: write `feat: ...`, not `feat(SHAPE-123): ...`, and put the ticket in the PR body.
 
-There are two ways to handle versioning, depending on your needs:
+| PR title                                                           | Version bump |
+| ------------------------------------------------------------------ | ------------ |
+| `fix: ...`                                                         | patch        |
+| `feat: ...`                                                        | minor        |
+| `feat!: ...`                                                       | major        |
+| any other type (`perf`, `refactor`, `build`, `chore`, `docs`, ...) | none         |
 
-### Full Release (with GitHub Release)
+- A line starting with `BREAKING CHANGE:` in the PR body also makes a major, whatever the title type.
+- Nx decides which packages a commit affects from the files it changes. A `fix` that only touches `apps/` releases nothing, but one that touches root files such as `nx.json` can bump every package.
+- A scope that doesn't name a project turns any bump into a patch, which is why scopes are rejected.
+- A package that depends on a changed package gets the same bump, e.g. an SDK `feat` also makes a CLI minor.
+- When reviewing, check the title type and the body as carefully as the code: renaming a PR just before merging changes the release.
 
-To create a release with automatic version increments and a GitHub release:
+## Releasing with CI
 
-```bash
-pnpm nx release --skip-publish
-```
+### 1. Release
 
-This will:
+Run **Actions → Release → Run workflow** on the branch to release from.
 
-- Analyze conventional commits since the last release
-- Determine appropriate version bumps
-- Create version commits
-- Create git tags
-- Push changes to the repository
-- Generate changelogs
-- Create a GitHub release
+| Input           | Use                                                                                                            |
+| --------------- | -------------------------------------------------------------------------------------------------------------- |
+| `preid`         | Empty for a stable release. `beta`, `alpha`, `next` or `rc` for a prerelease.                                  |
+| `projects`      | Empty for all packages, or a comma-separated list, e.g. `@storyblok/field-plugin,@storyblok/field-plugin-cli`. |
+| `first_release` | Only for a package's first release on a branch (no previous tag).                                              |
 
-### Silent Versioning (without GitHub Release)
+The workflow runs three jobs:
 
-For release candidates or silent releases, use the version command:
+1. **Validate channel**: stable releases only run on `main`, and prereleases only off `main`.
+2. **Dry Run**: runs the tests and `nx release --dry-run`. Check the versions in its log before approving.
+3. **Release (Production)**: waits for a maintainer's approval, then bumps the versions, pushes the version commit and tags, and creates the GitHub releases.
 
-```bash
-pnpm nx release version
-```
+The workflow has no input for an explicit version. To set one, see [Releasing by hand](#releasing-by-hand).
 
-This will:
+### 2. Publish
 
-- Analyze conventional commits since the last release
-- Determine appropriate version bumps
-- Create version commits
-- Create git tags
-- Push changes to the repository
-- Generate changelogs
-- Skip creating a GitHub release
+Run **Actions → Publish → Run workflow** on the same branch. It builds the packages from the new versions and publishes them with npm trusted publishing (OIDC), which adds provenance. It also waits for a maintainer's approval.
 
-### Manual Versioning
+The npm tag comes from the branch, whatever the `preid`: `main` publishes to `latest`, and any other branch publishes to the tag named after the branch.
 
-To create a release with a specific version:
+### 3. After publishing
 
-```bash
-# With GitHub release
-pnpm nx release 1.2.3 --skip-publish
+1. Check the versions on npm, e.g. `npm view @storyblok/field-plugin-cli version`.
+2. For a CLI release, create a plugin with each package manager and structure, and check that it installs and builds:
 
-# Without GitHub release
-pnpm nx release version 1.2.3
-```
+   | Package manager | Structure  |
+   | --------------- | ---------- |
+   | npm             | standalone |
+   | npm             | monorepo   |
+   | pnpm            | standalone |
+   | pnpm            | monorepo   |
 
-### Version Bumps
+   ```bash
+   npx @storyblok/field-plugin-cli@latest create --dir=smoke --pluginName=smoke --template=react --structure=standalone --packageManager=pnpm
+   ```
 
-Version increments are determined by commit messages:
+   For a prerelease, replace `@latest` with the branch's tag, e.g. `@beta`. A monorepo also needs `--repoName`.
 
-- `feat:` → minor version bump
-- `fix:` → patch version bump
-- `BREAKING CHANGE:` or `feat!:` → major version bump
+3. Edit the GitHub release if it needs a note for users, for example on a breaking change.
 
-## Publishing
+If Publish fails after Release, the tags and GitHub releases already exist. Fix the cause and run Publish again; don't delete the tags.
 
-After versioning and pushing your changes:
+## Releasing by hand
 
-1. Go to the GitHub Actions tab
-2. Select the "Publish" workflow
-3. Click "Run workflow"
-4. Select the branch where you pushed your version commit
-5. Click "Run workflow"
+Use this only when the workflows can't be used, for example to set an explicit version. Run it from an up-to-date checkout of the branch to release, with push access to it (`main` is protected).
 
-The publish workflow will:
-
-- Build all packages
-- Handle workspace dependencies
-- Publish to npm with the appropriate distribution tag:
-  - `main` branch → `latest` tag
-  - `next` branch → `next` tag
-  - `beta` branch → `beta` tag
-  - `alpha` branch → `alpha` tag
-
-## Distribution Tags
-
-Users can install specific versions using the appropriate tag:
+**Version with a GitHub release:**
 
 ```bash
-# Latest stable version
-npm install @storyblok/package
-
-# Next version
-npm install @storyblok/package@next
-
-# Beta version
-npm install @storyblok/package@beta
-
-# Alpha version
-npm install @storyblok/package@alpha
+pnpm nx release --skip-publish                                       # versions from conventional commits
+pnpm nx release 1.2.3 --skip-publish --projects=@storyblok/field-plugin   # an explicit version
 ```
 
-## Release Branches
+This commits, tags, pushes and creates the GitHub releases. It needs a GitHub token in `GITHUB_TOKEN` or a logged-in `gh`.
 
-The repository uses different branches for different types of releases:
+**Version without a GitHub release** (for example a silent prerelease):
 
-- `main`: Stable releases
-- `next`: Next version releases
-- `beta`: Beta releases
-- `alpha`: Alpha releases
+```bash
+pnpm nx release version 1.2.3 --projects=@storyblok/field-plugin --git-commit --git-tag
+git push --follow-tags
+```
 
-Each branch corresponds to a specific npm distribution tag, ensuring users can install the appropriate version for their needs.
+On its own, `nx release version` only changes the files, so `--git-commit` and `--git-tag` are needed.
 
-## Field Plugin: SDK ↔ CLI coupling
+**Publish:** run the Publish workflow as usual. Publishing from a laptop is a last resort: it needs npm publish rights and an OTP, and the packages get no provenance:
 
-The field-plugin SDK and CLI release through the same `nx release` + Publish flow as any other package. The one thing to know that differs:
+```bash
+pnpm nx run-many -t build -p tag:npm:public
+pnpm nx release publish --tag=latest   # for a prerelease, use the branch's tag, e.g. --tag=beta
+```
 
-Only `@storyblok/field-plugin` (SDK) and `@storyblok/field-plugin-cli` publish; the subtree's `@storyblok/*` helpers are private build-inputs bundled into the SDK's `dist` subpath exports (e.g. `@storyblok/field-plugin/vite`), not released on their own.
+## Field plugin SDK and CLI
 
-The CLI bundles the starter templates with the SDK version pinned at CLI build time. Because the two release independently, an SDK-only release does **not** refresh those templates — plugins scaffolded from the current CLI keep the SDK version from its last build until the CLI is itself released again. After a notable SDK release, release the CLI too so its templates re-pin the new SDK version.
+Within the field-plugin folder, only `@storyblok/field-plugin` (SDK) and `@storyblok/field-plugin-cli` publish. The `@storyblok/*` helpers in the field-plugin folder are private and ship inside the SDK as subpath exports (e.g. `@storyblok/field-plugin/vite`).
 
-## Best Practices
+The CLI build copies the templates and replaces their `workspace:` and `catalog:` versions with real ones (`scripts/fix-workspace-versions.mjs`). The SDK is pinned exactly to the version on disk (e.g. `"@storyblok/field-plugin": "x.y.z"`). Because Publish runs after Release, the templates get the new SDK version.
 
-1. Always run versioning commands from the target branch
-2. Review version commits before pushing
-3. Ensure all tests pass before publishing
-4. Use conventional commits for automatic versioning
-5. Document breaking changes in commit messages
-6. Test the published package before announcing the release
-7. Use `nx release version` for release candidates or when you don't want to create a GitHub release
-8. Use `nx release --skip-publish` for full releases that should be announced via GitHub
+- **Publishing both:** the CLI's publish waits for the SDK's, and is skipped if the SDK fails. When publishing the CLI alone (`projects=@storyblok/field-plugin-cli`), make sure its SDK version is already on npm.
+- **Releasing the SDK alone** (`projects=@storyblok/field-plugin`) leaves the templates on the old SDK version, so release the CLI with it.
