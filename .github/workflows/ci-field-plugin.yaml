@@ -67,14 +67,13 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        template: [js, react, vue2, vue3]
+        template: [js, react, vue3]
         structure: [standalone, monorepo]
         packageManager: [npm]
         # pnpm monorepos get their own pnpm version and workspace file from the CLI
         include:
           - { template: js, structure: monorepo, packageManager: pnpm }
           - { template: react, structure: monorepo, packageManager: pnpm }
-          - { template: vue2, structure: monorepo, packageManager: pnpm }
           - { template: vue3, structure: monorepo, packageManager: pnpm }
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1

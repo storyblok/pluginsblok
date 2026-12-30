@@ -26,7 +26,7 @@ The Field Plugin SDK lives in `packages/field-plugin` of the pluginsblok monorep
 - Demo (`packages/demo`): This is a demo Field Plugin that covers the basic functionalities of the Field Plugin SDK.
 - Sandbox (`packages/sandbox`): In production, a Field Plugin is hosted within Storyblok's Visual Editor, and they exchange events. Similarly, our demo Field Plugin needs an environment like the Visual Editor. That's what the Sandbox is - a simulated container environment to test your Field Plugin.
 - CLI (`packages/cli`): This is a CLI package that helps you create and deploy Field Plugins. It can be accessed with `npx @storyblok/field-plugin-cli@latest`.
-- Templates (`packages/cli/templates/*`): We maintain templates to create Field Plugin in React, Vue 3, Vue 2, and plain JavaScript.
+- Templates (`packages/cli/templates/*`): We maintain templates to create Field Plugin in React, Vue 3, and plain JavaScript.
 - Helpers (`packages/lib-helpers/*`): While `createFieldPlugin` from `@storyblok/field-plugin` is framework-agnostic, we provide framework-specific helpers such as the `useFieldPlugin` hook. These helpers are not released independently to NPM, but are included within the library and accessible as a submodule, for example, `import { useFieldPlugin } from '@storyblok/field-plugin/react'`.
 
 ## Commit conventions
@@ -112,7 +112,6 @@ You can also use the commands for other templates.
 
 - field-plugin-react-template:dev
 - field-plugin-js-template:dev
-- field-plugin-vue2-template:dev
 - field-plugin-vue3-template:dev
 
 #### Adding a new template

@@ -3,11 +3,6 @@ import { fileURLToPath } from 'url'
 
 export const TEMPLATES = [
   {
-    title: 'Vue 2',
-    description: 'Storyblok Field Plugin template created with Vue 2.',
-    value: 'vue2',
-  },
-  {
     title: 'Vue 3',
     description: 'Storyblok Field Plugin template created with Vue 3.',
     value: 'vue3',

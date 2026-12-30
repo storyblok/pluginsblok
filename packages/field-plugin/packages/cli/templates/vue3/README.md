@@ -6,7 +6,7 @@ This project was created using Vue 3 and Typescript. It consists of a set of bas
 
 You can choose either option. This template is written using the Composition API, and you can view the implementation in the `src/useFieldPlugin.ts` file.
 
-If you prefer to use the Options API, you can refer to [the Vue 2 template](https://github.com/storyblok/field-plugin/blob/main/packages/cli/templates/vue2/src/App.vue).
+If you prefer to use the Options API, you can refer to [the Vue documentation](https://vuejs.org/guide/introduction.html#api-styles).
 
 ## Usage
 

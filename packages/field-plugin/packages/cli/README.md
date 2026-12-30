@@ -39,7 +39,7 @@ The `create` command allows a set of **optional** options for customization.
 --pluginName <value>  name of plugin (Lowercase alphanumeric and dash)
 --packageManager <value> package manager (choices: "npm", "yarn", "pnpm")
 --repoName <value>    name of repository, for monorepo (Lowercase alphanumeric and dash)
---template <value>    name of template to use (choices: "vue2", "vue3", "react", "js")
+--template <value>    name of template to use (choices: "vue3", "react", "js")
 --structure <value>   setup structure (choices: "standalone", "monorepo")
 -h, --help            display help for command
 ```
@@ -56,7 +56,7 @@ npx @storyblok/field-plugin-cli@latest create --dir=<PATH_TO_DIR> --pluginName=<
 # Create a single field plugin with React template inside a specific directory with a specific named
 npx @storyblok/field-plugin-cli@latest create --dir=<PATH_TO_DIR> --pluginName=<FIELD_PLUGIN_NAME> --template=react --structure=standalone --packageManager=npm
 
-# Create a monorepo with field plugin with a specific named inside a specific directory with Vue 2 template
+# Create a monorepo with field plugin with a specific named inside a specific directory with Vue 3 template
 npx @storyblok/field-plugin-cli@latest create --dir=<PATH_TO_DIR> --pluginName=<FIELD_PLUGIN_NAME> --template=vue3 --structure=monorepo --packageManager=npm
 ```
 
@@ -104,7 +104,7 @@ For a monorepo setup, we are using the following project structure:
 The options for the `add` command are the following:
 
 ```bash
---template <value>  name of template to use (choices: "vue2", "vue3", "react", "js")
+--template <value>  name of template to use (choices: "vue3", "react", "js")
 --packageManager <value> package manager (choices: "npm", "yarn", "pnpm")
 --name <value>      name of plugin (Lowercase alphanumeric and dash)
 --dir <value>       directory to create a field plugin into (default: `.`)
@@ -194,7 +194,6 @@ We are working on providing templates for the popular frontend frameworks. Curre
 
 - React
 - Vue 3
-- Vue 2
 
 ## :books: What's next?
 
