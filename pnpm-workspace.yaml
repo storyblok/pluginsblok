@@ -34,8 +34,8 @@ overrides:
   # Remove once no package uses unbuild 2 (mkdist >= 2.4 supports vue-tsc 3).
   'mkdist>vue-tsc': ^3.3.12
 packageExtensions:
-  # @vue/test-utils 2 requires vue but doesn't declare it, so in this workspace
-  # it loads the hoisted Vue 2 of the vue2 template.
+  # @vue/test-utils 2 requires vue but doesn't declare it, so declare it here
+  # to make sure it always gets Vue 3.
   '@vue/test-utils@2':
     peerDependencies:
       vue: ^3.0.0
