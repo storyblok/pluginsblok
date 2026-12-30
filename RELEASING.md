@@ -48,7 +48,7 @@ The workflow has no input for an explicit version. To set one, see [Releasing by
 
 Run **Actions → Publish → Run workflow** on the same branch. It builds the packages from the new versions and publishes them with npm trusted publishing (OIDC), which adds provenance. It also waits for a maintainer's approval.
 
-The npm tag comes from the branch: `main` publishes to `latest`, and `beta`, `alpha` or `next` publish to the tag of the same name.
+The npm tag comes from the branch, whatever the `preid`: `main` publishes to `latest`, and any other branch publishes to the tag named after the branch.
 
 ### 3. After publishing
 
@@ -103,9 +103,9 @@ pnpm nx release publish --tag=latest
 
 ## Field plugin SDK and CLI
 
-Only `@storyblok/field-plugin` (SDK) and `@storyblok/field-plugin-cli` publish. The `@storyblok/*` helpers in the field-plugin folder are private and ship inside the SDK as subpath exports (e.g. `@storyblok/field-plugin/vite`).
+Within the field-plugin folder, only `@storyblok/field-plugin` (SDK) and `@storyblok/field-plugin-cli` publish. The `@storyblok/*` helpers in the field-plugin folder are private and ship inside the SDK as subpath exports (e.g. `@storyblok/field-plugin/vite`).
 
-The CLI build copies the templates and pins the SDK version from disk, exactly (`"@storyblok/field-plugin": "1.7.3"`). Because Publish runs after Release, the templates get the new SDK version.
+The CLI build copies the templates and replaces their `workspace:` and `catalog:` versions with real ones (`scripts/fix-workspace-versions.mjs`). The SDK is pinned exactly to the version on disk (e.g. `"@storyblok/field-plugin": "x.y.z"`). Because Publish runs after Release, the templates get the new SDK version.
 
 - **Publishing both:** the CLI's publish waits for the SDK's, and is skipped if the SDK fails. When publishing the CLI alone (`projects=@storyblok/field-plugin-cli`), make sure its SDK version is already on npm.
 - **An SDK-only release doesn't refresh the templates.** The CLI only releases with its own commits, so after a notable SDK release, release the CLI too.
