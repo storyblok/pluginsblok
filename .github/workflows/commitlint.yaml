@@ -1,7 +1,7 @@
 name: "Semantic PR Check"
 
 on:
-  pull_request_target:
+  pull_request:
     types:
       - opened
       - reopened
@@ -10,13 +10,11 @@ on:
 
 permissions:
   pull-requests: read
-  statuses: write
 
 jobs:
   main:
     permissions:
       pull-requests: read
-      statuses: write
     name: Validate PR title
     runs-on: ubuntu-latest
     steps:
