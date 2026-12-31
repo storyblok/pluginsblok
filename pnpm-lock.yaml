@@ -6101,8 +6101,8 @@ packages:
     resolution: {integrity: sha512-cgwlv/1iFQiFnU96XXgROh8xTeetsnJiDsTc7TYCLFd9+/WNkIqPTxiM/8pSd8VIrhXGTf1Ny1q1hquVqDJB5w==}
     engines: {node: '>= 4'}
 
-  dompurify@3.5.0:
-    resolution: {integrity: sha512-LYC0ZkE8P1V42JsRYTwMdme/2ET8SpOc5AA2eOFjP/IadvRd2fwiT4TVz5vkfy0XUx12aS2UaRkTnfVPNOv9vw==}
+  dompurify@3.5.2:
+    resolution: {integrity: sha512-RvrJuC66vrhoj+qX7KJCM8b4831WYkav0NakRZhnAT283CIBYTfl87wAkqO6r9OPKJDoaNcMexNQRIDW94azOg==}
 
   domutils@3.2.2:
     resolution: {integrity: sha512-6kZKyUajlDuqlHKVX1w7gyslj9MPIXzIFiz/rGu35uC1wMi+kMhQwGhl4lt9unC9Vb9INnY9Z3/ZA3+FhASLaw==}
@@ -7639,6 +7639,7 @@ packages:
 
   license-checker@25.0.1:
     resolution: {integrity: sha512-mET5AIwl7MR2IAKYYoVBBpV0OnkKQ1xGj2IMMeEFIs42QAkEVjRtFZGWmQ28WeU7MP779iAgOaOy93Mn44mn6g==}
+    deprecated: "This package has been\_deprecated. Please switch to @lizenz/checker."
     hasBin: true
 
   lightningcss-android-arm64@1.33.0:
@@ -13334,7 +13335,7 @@ snapshots:
       '@popperjs/core': 2.11.8
       click-outside-vue3: 4.1.0(vue@3.5.47(typescript@5.1.6))
       dayjs: 1.11.23
-      dompurify: 3.5.0
+      dompurify: 3.5.2
       lucide-vue-next: 0.279.0(vue@3.5.47(typescript@5.1.6))
       maska: 1.5.2
       throttle-debounce: 4.0.1
@@ -13347,7 +13348,7 @@ snapshots:
       '@vueuse/core': 10.11.1(vue@3.5.47(typescript@5.9.2))
       click-outside-vue3: 4.1.0(vue@3.5.47(typescript@5.9.2))
       dayjs: 1.11.23
-      dompurify: 3.5.0
+      dompurify: 3.5.2
       lucide-vue-next: 0.279.0(vue@3.5.47(typescript@5.9.2))
       maska: 1.5.2
       primevue: 3.53.1(vue@3.5.47(typescript@5.9.2))
@@ -15925,7 +15926,7 @@ snapshots:
     dependencies:
       domelementtype: 2.3.0
 
-  dompurify@3.5.0:
+  dompurify@3.5.2:
     optionalDependencies:
       '@types/trusted-types': 2.0.7
 
